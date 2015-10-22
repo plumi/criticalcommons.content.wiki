@@ -1,3 +1,5 @@
+# criticalcommons.org Portal not loading well
+
 If the site does not respond, ssh to the server and go to /data/ccsite/production
 
 
@@ -21,5 +23,17 @@ If one or more services are not running, start them with ./bin/supervisorctl sta
     [root@criticalcommonstwo production]# ./bin/supervisorctl start nginx cache
 
 If services cannot be started, check the logs
+
     [root@criticalcommonstwo production]# tail -f var/log/*.log
 
+## Usual suspects
+* Problem: permission denied for PYTHON_EGG_CACHE. This is an env variable that is not set correctly
+Solution: set the variable, stop services and supervisor, and restart supervisord. 
+
+    [root@criticalcommonstwo ~]# cd /data/ccsite/production/
+    [root@criticalcommonstwo production]# PYTHON_EGG_CACHE="/data/ccsite/production/var/.python-eggs" && export PYTHON_EGG_CACHE
+    [root@criticalcommonstwo production]# ./bin/supervisorctl stop all ; ./bin/supervisorctl shutdown; ./bin/supervisord 
+
+After this is done supervisord should start correctly all services
+
+    [root@criticalcommonstwo production]# ./bin/supervisorctl status
