@@ -29,7 +29,7 @@ If services cannot be started, check the logs
 ## Usual suspects
 * Problem: permission denied for PYTHON_EGG_CACHE. This is an env variable that is not set correctly
 
-Solution: set the variable, stop services and supervisor, and restart supervisord. 
+**Solution**: set the variable, stop services and supervisord and restart it
 
     [root@criticalcommonstwo ~]# cd /data/ccsite/production/
     [root@criticalcommonstwo production]# PYTHON_EGG_CACHE="/data/ccsite/production/var/.python-eggs" && export PYTHON_EGG_CACHE
