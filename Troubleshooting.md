@@ -1,4 +1,4 @@
-# criticalcommons.org Portal not loading well
+# criticalcommons.org portal not loading well
 
 If the site does not respond, ssh to the server and go to /data/ccsite/production
 
@@ -28,6 +28,7 @@ If services cannot be started, check the logs
 
 ## Usual suspects
 * Problem: permission denied for PYTHON_EGG_CACHE. This is an env variable that is not set correctly
+
 Solution: set the variable, stop services and supervisor, and restart supervisord. 
 
     [root@criticalcommonstwo ~]# cd /data/ccsite/production/
