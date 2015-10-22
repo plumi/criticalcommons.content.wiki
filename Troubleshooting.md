@@ -27,7 +27,15 @@ If services cannot be started, check the logs
     [root@criticalcommonstwo production]# tail -f var/log/*.log
 
 ## Usual suspects
-* Problem: permission denied for PYTHON_EGG_CACHE. This is an env variable that is not set correctly
+* Problem: logs show ExtractionError: Can't extract file(s) to egg cache
+The following error occurred while trying to extract file(s) to the Python egg
+cache:
+  [Errno 13] Permission denied: '/root/.python-eggs'
+The Python egg cache directory is currently set to:
+  /root/.python-eggs
+
+This is an env variable that is not set correctly
+
 
 **Solution**: set the variable, stop services and supervisord and restart it
 
